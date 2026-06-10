@@ -1,0 +1,7 @@
+.DS_Store
+*.tmp
+*.bak
+~$*
+
+# Local attachment/cache files from Codex desktop.
+.cc-connect/
