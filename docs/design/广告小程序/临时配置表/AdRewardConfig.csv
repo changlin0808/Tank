@@ -1,0 +1,12 @@
+广告ID,策划备注,入口类型,广告位ID,关联功能ID,奖励类型,奖励参数,每日次数,共享次数组,是否支持特权免广,成功扣广告次数,开启条件,失败提示ID,未完成提示ID,次数用尽提示ID,广告不可用提示ID,展示优先级,客户端资源,服务端备注
+int,string,int,string,int,int,string,int,int,int,int,string,int,int,int,int,int,string,Note
+ID,Note_Name,EntryType,AdUnitId,FunctionID,RewardType,RewardParam,DailyLimit,ShareGroup,SupportPrivilegeFreeAd,CostAdCount,OpenCondition,FailLangID,CancelLangID,LimitLangID,UnavailableLangID,Order,ClientRes,ServerNote
+index1,,,,,,,,,,,,,,,,,,
+c/s,Note,c/s,c,c/s,c/s,s,s,s,c/s,s,c/s,c,c,c,c,c,c,s
+# 入口类型建议：1=签到补签，2=日常任务，3=商店刷新，4=体力领取，5=双倍奖励,,,,,,,,,,,,,,,,,,
+# 奖励类型建议：1=发放奖励，2=补签，3=完成/推进任务，4=刷新商店，5=发放体力，6=双倍奖励,,,,,,,,,,,,,,,,,,
+1001,签到补签广告,1,adunit-signin-resign,0,2,ResignType=DailySign,3,101,1,1,Level>=1,100001,100002,100003,100004,100,icon_ad_signin,服务端校验可补签日期；特权免广由特权功能判断
+1002,日常任务广告,2,adunit-daily-task,0,3,TaskType=WatchAd,5,102,1,1,Level>=1,100001,100002,100003,100004,200,icon_ad_task,任务是否计入观看广告由任务配置决定
+1003,商店免费刷新广告,3,adunit-shop-refresh,0,4,ShopId=0,3,103,1,1,Level>=1,100001,100002,100003,100004,300,icon_ad_shop,ShopId=0 表示由入口所在商店传入
+1004,体力领取广告,4,adunit-stamina,0,5,ItemId=0;Num=50,3,104,1,1,Level>=1,100001,100002,100003,100004,400,icon_ad_stamina,体力已满时按体力系统规则处理
+1005,双倍奖励广告,5,adunit-double-reward,0,6,DoubleScope=BaseReward,2,105,0,1,Level>=1,100001,100002,100003,100004,500,icon_ad_double,默认不支持特权免广；双倍范围需玩法侧确认

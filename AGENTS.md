@@ -19,6 +19,8 @@
 - [配置表/GameConfig.xlsx](/Users/fuchanglin/Tank/配置表/GameConfig.xlsx)：全局游戏参数配置，例如心跳、重连、加载、战斗基础参数等。
 - [配置表/GradedFund.xlsx](/Users/fuchanglin/Tank/配置表/GradedFund.xlsx)：等级基金、战令、基金资源与奖励关联配置。
 - [配置表/GradedFundInfo.xlsx](/Users/fuchanglin/Tank/配置表/GradedFundInfo.xlsx)：基金/战令条件档位、免费奖励和超值奖励明细配置。
+- [配置表/LimitedGiftGroup.xlsx](/Users/fuchanglin/Tank/配置表/LimitedGiftGroup.xlsx)：限时礼包触发条件、展示资源、礼包类型、礼包序列和持续时间配置。
+- [配置表/LimitedGift.xlsx](/Users/fuchanglin/Tank/配置表/LimitedGift.xlsx)：限时礼包商品明细、特殊展示商品、掉落奖励、充值项和返利比配置。
 
 详细字段说明见 [docs/codex/CONFIG_TABLES.md](/Users/fuchanglin/Tank/docs/codex/CONFIG_TABLES.md)。
 
@@ -26,27 +28,40 @@
 
 策划功能文档：
 
-- [docs/design/fund-battle-pass/](/Users/fuchanglin/Tank/docs/design/fund-battle-pass/)：基金/战令功能策划资料，和 `配置表/GradedFund.xlsx`、`配置表/GradedFundInfo.xlsx`、`配置表/ActivityTimeConfig.xlsx` 关联最强。
+- [docs/design/广告小程序/](/Users/fuchanglin/Tank/docs/design/广告小程序/)：广告小程序/激励视频广告功能策划资料，覆盖广告入口、观看流程、奖励发放、免广判断和异常处理。
+- [docs/design/基金战令/](/Users/fuchanglin/Tank/docs/design/基金战令/)：基金/战令功能策划资料，和 `配置表/GradedFund.xlsx`、`配置表/GradedFundInfo.xlsx`、`配置表/ActivityTimeConfig.xlsx` 关联最强。
 
 ## 策划侧配置表约定
 
-配置表通常采用前 5 行元数据结构：
+判断一个 Excel 是否属于游戏配置表，必须先检查主工作表表头结构。只有同时符合以下结构的 `.xlsx`，才归类为配置表，并生成 CSV 镜像：
 
-- 第 1 行：策划可读字段名。
+- 第 1 行：策划可读字段名，通常是中文描述。
 - 第 2 行：字段类型，例如 `int`、`string`、`Note`。
 - 第 3 行：程序导出字段名。
 - 第 4 行：索引或保留行，常见值为 `index1`。
 - 第 5 行：导出端标记，例如 `c`、`s`、`c/s`。
 - 第 6 行起：正式数据；以 `#` 开头的行通常是分组注释。
 
+如果缺少表头、前 5 行不是上述元数据结构，或只是普通 Excel 资料、资源清单、排期表、临时分析表、说明表，则不按配置表入库，也不生成 CSV。
+
 策划日常改表时主要关注第 1 行字段含义和第 6 行起的数据。第 2-5 行属于导表元信息，通常不应修改。新增字段、改字段名或调整导出端前，应先确认导表工具、客户端和服务端是否都已支持。
+
+### CSV 镜像约定
+
+- 收到入库文件时，先按“配置表表头结构”自行判断文件性质；只有确认属于游戏配置表的 `.xlsx`，才需要生成 CSV 镜像。功能策划文档、普通说明、资源清单、截图、临时参考表或非配置用途的 Excel，不强制导出 CSV。
+- 凡入库的配置表 `.xlsx`，必须同时生成一份主工作表的同名 `.csv`，统一放在 `配置表/csv/` 目录下，例如 `配置表/LimitedGift.xlsx` 对应 `配置表/csv/LimitedGift.csv`。
+- 需要查看配置表内容时，默认优先查看同名 `.csv`，避免每次解析二进制 `.xlsx`；只有需要确认公式、格式、隐藏工作表、多工作表结构或 CSV 内容疑似过期时，才回看 `.xlsx`。
+- 多工作表配置表默认只导出符合配置表头结构的工作表。第一个符合条件的主表导出为同名 `.csv`；其他同样符合配置表头结构的工作表如需保留查看副本，使用 `表名__工作表名.csv` 命名。不符合配置表头结构的辅助页、公式草稿页、资源整理页不导出 CSV。
+- 每次新增、替换或批量修改 `.xlsx` 配置表后，应同步重新生成 `配置表/csv/` 下对应 `.csv`，并在索引与说明文档中优先链接 `.csv`，同时把 `.xlsx` 作为原始配置源保留在关联文件中；如果判断该 Excel 不是配置表，应说明归类原因并按对应资料类型入库，不生成 CSV。
 
 ## Codex 工作建议
 
 - 文件入库暗号：用户传文件时如果带有 `入库`，表示该文件是本项目需要长期管理的资料。收到后应读取文件内容，判断属于配置表、功能策划文档、规则说明、资源说明还是其他项目资料，放入合适目录，并同步更新 [docs/codex/FILE_ANCHORS.md](/Users/fuchanglin/Tank/docs/codex/FILE_ANCHORS.md)。
-- 入库的原始文件保持原文件名；Codex 新生成的功能说明、配置说明、总结、索引、计划等面向策划的 Markdown 文档，优先使用中文文件名。
+- 入库的原始文件保持原文件名；`docs/design/` 下的功能目录优先使用中文命名，除非已有外部规范、工具路径或跨仓库约定明确要求英文；Codex 新生成的功能说明、配置说明、总结、索引、计划等面向策划的 Markdown 文档，优先使用中文文件名。
+- 功能文档入库后，必须转换或整理成同目录下的对应 Markdown 工作稿；原始 Word/PDF 等文件只作为归档和溯源材料保留。后续对功能设计、规则、字段、流程和评审意见的日常修改，默认直接修改 Markdown 工作稿，不再直接改原始入库文档。
+- 当用户明确说“发布功能”时，才将对应 Markdown 工作稿按正式功能文档模板转换成正式文档；模板由用户后续提供，未提供模板前只维护 Markdown 工作稿，不臆造最终模板样式。
 - 用户提到系统名、活动名、配置项或策划术语时，先查看 [docs/codex/FILE_ANCHORS.md](/Users/fuchanglin/Tank/docs/codex/FILE_ANCHORS.md) 定位相关文件。
-- 读取 `.xlsx` 时优先按工作簿结构理解，不要把二进制文件当普通文本处理。
+- 读取配置表时默认优先查看 `配置表/csv/` 下的同名 `.csv`；需要确认公式、工作簿结构或 CSV 同步状态时，再按工作簿结构读取 `.xlsx`，不要把二进制文件当普通文本处理。
 - 面向策划解释时，优先使用第 1 行中文字段名；第 3 行英文导出字段名只作为定位和技术补充。
 - 对配置表做批量修改前，先确认策划字段含义、关联资源/奖励/功能 ID，再确认第 3 行导出字段名和第 5 行导出端标记。
 - 配置表统一收纳在 `配置表/` 目录；如需继续调整配置表路径，先同步更新文件锚点和说明文档。

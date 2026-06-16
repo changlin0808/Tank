@@ -1,0 +1,12 @@
+次数组ID,策划备注,重置类型,重置参数,次数上限,是否跨入口共享,失败是否扣次,跳过是否扣次,免广领取是否扣广告次数,统计周期说明,服务端备注
+int,string,int,string,int,int,int,int,int,string,Note
+ID,Note_Name,ResetType,ResetParam,Limit,Shared,CostOnFail,CostOnCancel,CostAdCountOnPrivilegeFree,PeriodDesc,ServerNote
+index1,,,,,,,,,,
+s,Note,s,s,s,s,s,s,s,c,s
+# 重置类型建议：1=每日，2=每周，3=活动周期；默认每日按服务器 0 点重置,,,,,,,,,,
+101,签到补签广告次数组,1,ServerDay0,3,0,0,0,1,每日 0 点重置,签到补签入口独立次数
+102,日常任务广告次数组,1,ServerDay0,5,0,0,0,1,每日 0 点重置,任务入口独立次数
+103,商店刷新广告次数组,1,ServerDay0,3,0,0,0,1,每日 0 点重置,不同商店是否共享需后续确认
+104,体力领取广告次数组,1,ServerDay0,3,0,0,0,1,每日 0 点重置,体力广告入口独立次数
+105,双倍奖励广告次数组,1,ServerDay0,2,0,0,0,1,每日 0 点重置,双倍奖励入口独立次数
+900,全局广告次数组,1,ServerDay0,20,1,0,0,1,每日 0 点重置,如需要全局每日观看上限，可让入口表共享次数组填 900
